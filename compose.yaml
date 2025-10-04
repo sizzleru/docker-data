@@ -1,0 +1,7 @@
+include:
+  - ${DATA_DIR}/gitea/compose.yaml
+#  - ${DATA_DIR}/mysql-gitea/compose.yaml
+#  - ${DATA_DIR}/mysql-guacamole/compose.yaml
+  - ${DATA_DIR}/mariadb-bookstack/compose.yaml
+  - ${DATA_DIR}/postgres-gitea/compose.yaml
+  - ${DATA_DIR}/mailserver/compose.yaml

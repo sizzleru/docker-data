@@ -1,0 +1,30 @@
+services:
+  gitea:
+    container_name: gitea
+    depends_on:
+      - postgres-gitea
+    environment:
+      - USER_UID=${UID}
+      - USER_GID=${GID}
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__DB_HOST=postgres-gitea:5432
+      - GITEA__database__DB_NAME=gitea
+      - GITEA__database__DB_USER=gitea
+      - GITEA__database__DB_PASSWD=${POSTGRES_GITEA_PASSWORD}
+    hostname: gitea
+    image: docker.gitea.com/gitea
+    labels:
+      - homepage.group=Git (Data)
+      - homepage.name=Gitea
+      - homepage.icon=gitea.png
+      - homepage.description=Gitea enables the creation and management of repositories based on Git.
+      - homepage.widget.type=gitea
+      - homepage.widget.url=gitea.${SUBDOMAIN_NAME}
+      - homepage.widget.key=
+    networks:
+      - server_network
+    volumes:
+      - ${GITEA_DIR}/config/.ssh:/data/git/.ssh
+      - ${GITEA_DIR}/data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro

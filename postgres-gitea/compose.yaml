@@ -1,0 +1,17 @@
+services:
+  postgres-gitea:
+    container_name: postgres-gitea
+    environment:
+      - POSTGRES_USER=gitea
+      - POSTGRES_PASSWORD=${POSTGRES_GITEA_PASSWORD}
+      - POSTGRES_DB=gitea
+    image: docker.io/library/postgres
+    labels:
+      - homepage.group=Database (Data)
+      - homepage.name=PostgreSQL
+      - homepage.icon=postgres.png
+      - homepage.description=PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.
+    networks:
+      - server_network
+    volumes:
+      - ${POSTGRES_GITEA_DIR}/data:/var/lib/postgresql
